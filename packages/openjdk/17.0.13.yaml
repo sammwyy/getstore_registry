@@ -1,0 +1,44 @@
+name: openjdk
+version: 17.0.13
+description: Eclipse Temurin build of OpenJDK 17, installable next to other releases
+homepage: https://adoptium.net
+license: GPL-2.0-with-classpath-exception
+categories: [development, java, runtime]
+keywords: [java, jdk, jvm, temurin]
+platforms: [linux, macos]
+architectures: [x86_64, aarch64]
+keep_versions: true
+
+source:
+  type: archive
+  targets:
+    linux-x86_64:
+      url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz
+    linux-aarch64:
+      url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.13_11.tar.gz
+    macos-x86_64:
+      url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_mac_hotspot_17.0.13_11.tar.gz
+    macos-aarch64:
+      url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.13_11.tar.gz
+
+recipe:
+  type: prebuilt
+
+binaries:
+  - name: java
+    path: bin/java
+  - name: javac
+    path: bin/javac
+  - name: jar
+    path: bin/jar
+
+hooks:
+  post_install:
+    - action: set-env
+      key: JAVA_HOME
+      value: "{app}"
+    - action: add-path
+      path: "{app}/bin"
+  pre_remove:
+    - action: unset-env
+      key: JAVA_HOME

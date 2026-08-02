@@ -1,0 +1,26 @@
+name: ripgrep
+version: 14.1.1
+description: Recursively search directories for a regex pattern, respecting gitignore
+homepage: https://github.com/BurntSushi/ripgrep
+license: MIT
+categories: [cli, search]
+keywords: [grep, search, regex]
+platforms: [linux, macos, windows]
+
+source:
+  type: github-release
+  repository: BurntSushi/ripgrep
+  tag: "14.1.1"
+  assets:
+    linux-x86_64: ripgrep-14.1.1-x86_64-unknown-linux-musl.tar.gz
+    linux-aarch64: ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz
+    macos-x86_64: ripgrep-14.1.1-x86_64-apple-darwin.tar.gz
+    macos-aarch64: ripgrep-14.1.1-aarch64-apple-darwin.tar.gz
+    windows-x86_64: ripgrep-14.1.1-x86_64-pc-windows-msvc.zip
+
+recipe:
+  type: prebuilt
+
+binaries:
+  - name: rg
+    path: rg

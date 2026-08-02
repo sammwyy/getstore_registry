@@ -1,0 +1,25 @@
+name: zoxide
+version: 0.9.6
+description: A smarter cd command that learns your habits
+homepage: https://github.com/ajeetdsouza/zoxide
+license: MIT
+categories: [cli, navigation]
+keywords: [cd, jump, directory]
+platforms: [linux, macos, windows]
+
+source:
+  type: github-release
+  repository: ajeetdsouza/zoxide
+  assets:
+    linux-x86_64: zoxide-0.9.6-x86_64-unknown-linux-musl.tar.gz
+    linux-aarch64: zoxide-0.9.6-aarch64-unknown-linux-musl.tar.gz
+    macos-x86_64: zoxide-0.9.6-x86_64-apple-darwin.tar.gz
+    macos-aarch64: zoxide-0.9.6-aarch64-apple-darwin.tar.gz
+    windows-x86_64: zoxide-0.9.6-x86_64-pc-windows-msvc.zip
+
+recipe:
+  type: prebuilt
+
+binaries:
+  - name: zoxide
+    path: zoxide

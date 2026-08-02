@@ -1,0 +1,44 @@
+name: node
+version: 20.18.1
+description: Node.js javascript runtime, installable next to other releases
+homepage: https://nodejs.org
+license: MIT
+categories: [development, runtime, javascript]
+keywords: [node, npm, javascript]
+platforms: [linux, macos]
+architectures: [x86_64, aarch64]
+keep_versions: true
+
+source:
+  type: archive
+  targets:
+    linux-x86_64:
+      url: https://nodejs.org/dist/v20.18.1/node-v20.18.1-linux-x64.tar.gz
+    linux-aarch64:
+      url: https://nodejs.org/dist/v20.18.1/node-v20.18.1-linux-arm64.tar.gz
+    macos-x86_64:
+      url: https://nodejs.org/dist/v20.18.1/node-v20.18.1-darwin-x64.tar.gz
+    macos-aarch64:
+      url: https://nodejs.org/dist/v20.18.1/node-v20.18.1-darwin-arm64.tar.gz
+
+recipe:
+  type: prebuilt
+
+binaries:
+  - name: node
+    path: bin/node
+  - name: npm
+    path: bin/npm
+  - name: npx
+    path: bin/npx
+
+hooks:
+  post_install:
+    - action: set-env
+      key: NODE_HOME
+      value: "{app}"
+    - action: add-path
+      path: "{app}/bin"
+  pre_remove:
+    - action: unset-env
+      key: NODE_HOME

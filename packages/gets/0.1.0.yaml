@@ -1,0 +1,20 @@
+name: gets
+version: 0.1.0
+description: The gets package manager, built from source
+homepage: https://github.com/sammwy/gets
+license: MIT
+categories: [development, package-manager]
+keywords: [package, manager, installer]
+platforms: [linux, macos, windows]
+
+source:
+  type: git
+  url: https://github.com/sammwy/gets
+
+recipe:
+  type: cargo
+  package: gets-cli
+
+binaries:
+  - name: gets
+    path: bin/gets

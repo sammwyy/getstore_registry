@@ -1,0 +1,25 @@
+name: bat
+version: 0.24.0
+description: A cat clone with syntax highlighting and git integration
+homepage: https://github.com/sharkdp/bat
+license: MIT
+categories: [cli, text]
+keywords: [cat, pager, highlight]
+platforms: [linux, macos, windows]
+
+source:
+  type: github-release
+  repository: sharkdp/bat
+  assets:
+    linux-x86_64: bat-v0.24.0-x86_64-unknown-linux-musl.tar.gz
+    linux-aarch64: bat-v0.24.0-aarch64-unknown-linux-gnu.tar.gz
+    macos-x86_64: bat-v0.24.0-x86_64-apple-darwin.tar.gz
+    macos-aarch64: bat-v0.24.0-aarch64-apple-darwin.tar.gz
+    windows-x86_64: bat-v0.24.0-x86_64-pc-windows-msvc.zip
+
+recipe:
+  type: prebuilt
+
+binaries:
+  - name: bat
+    path: bat

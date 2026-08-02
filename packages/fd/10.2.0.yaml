@@ -1,0 +1,25 @@
+name: fd
+version: 10.2.0
+description: A simple, fast and user friendly alternative to find
+homepage: https://github.com/sharkdp/fd
+license: MIT
+categories: [cli, search]
+keywords: [find, files]
+platforms: [linux, macos, windows]
+
+source:
+  type: github-release
+  repository: sharkdp/fd
+  assets:
+    linux-x86_64: fd-v10.2.0-x86_64-unknown-linux-musl.tar.gz
+    linux-aarch64: fd-v10.2.0-aarch64-unknown-linux-gnu.tar.gz
+    macos-x86_64: fd-v10.2.0-x86_64-apple-darwin.tar.gz
+    macos-aarch64: fd-v10.2.0-aarch64-apple-darwin.tar.gz
+    windows-x86_64: fd-v10.2.0-x86_64-pc-windows-msvc.zip
+
+recipe:
+  type: prebuilt
+
+binaries:
+  - name: fd
+    path: fd

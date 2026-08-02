@@ -1,0 +1,22 @@
+name: hello
+version: 1.0.0
+description: Minimal package used to try a registry end to end
+homepage: https://example.com/hello
+license: MIT
+categories: [demo]
+keywords: [example, greeting]
+platforms: [linux, macos]
+
+source:
+  type: git
+  url: https://github.com/gets-pm/hello
+
+recipe:
+  type: script
+  steps:
+    - program: sh
+      args: ["-c", "chmod +x hello.sh"]
+
+binaries:
+  - name: hello
+    path: hello.sh

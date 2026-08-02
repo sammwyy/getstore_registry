@@ -1,0 +1,44 @@
+name: openjdk
+version: 21.0.6
+description: Eclipse Temurin build of OpenJDK 21, installable next to other releases
+homepage: https://adoptium.net
+license: GPL-2.0-with-classpath-exception
+categories: [development, java, runtime]
+keywords: [java, jdk, jvm, temurin]
+platforms: [linux, macos]
+architectures: [x86_64, aarch64]
+keep_versions: true
+
+source:
+  type: archive
+  targets:
+    linux-x86_64:
+      url: https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.6%2B7/OpenJDK21U-jdk_x64_linux_hotspot_21.0.6_7.tar.gz
+    linux-aarch64:
+      url: https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.6%2B7/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.6_7.tar.gz
+    macos-x86_64:
+      url: https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.6%2B7/OpenJDK21U-jdk_x64_mac_hotspot_21.0.6_7.tar.gz
+    macos-aarch64:
+      url: https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.6%2B7/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.6_7.tar.gz
+
+recipe:
+  type: prebuilt
+
+binaries:
+  - name: java
+    path: bin/java
+  - name: javac
+    path: bin/javac
+  - name: jar
+    path: bin/jar
+
+hooks:
+  post_install:
+    - action: set-env
+      key: JAVA_HOME
+      value: "{app}"
+    - action: add-path
+      path: "{app}/bin"
+  pre_remove:
+    - action: unset-env
+      key: JAVA_HOME
